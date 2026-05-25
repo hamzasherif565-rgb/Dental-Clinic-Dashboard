@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dentura | Premium Dental Clinic Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50/60 text-slate-800 font-sans antialiased transition-colors duration-300">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <aside id="sidebar" class="sidebar-el fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between shadow-sm">
+            <div>
+                <div class="brand-border h-16 flex items-center px-6 border-b border-slate-100 gap-3">
+                    <div class="bg-blue-600 text-white p-2 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                        <i class="fa-solid fa-tooth text-lg"></i>
+                    </div>
+                    <span class="brand-text text-xl font-bold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Dentura</span>
+                </div>
+
+                <nav class="p-4 space-y-1">
+                    <a href="#" data-target="dashboard" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all font-medium">
+                        <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+                    </a>
+                    <a href="#" data-target="patients" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all font-medium">
+                        <i class="fa-solid fa-user-injured w-5"></i> Patients
+                    </a>
+                    <a href="#" data-target="appointments" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all font-medium">
+                        <i class="fa-solid fa-calendar-check w-5"></i> Appointments
+                    </a>
+                    <a href="#" data-target="calendar" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all font-medium">
+                        <i class="fa-solid fa-calendar-days w-5"></i> Calendar View
+                    </a>
+                    <a href="#" data-target="revenue" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all font-medium">
+                        <i class="fa-solid fa-wallet w-5"></i> Revenue
+                    </a>
+                    <a href="#" data-target="resources" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all font-medium">
+                        <i class="fa-solid fa-boxes-stacked w-5"></i> Inventory
+                    </a>
+                </nav>
+            </div>
+
+            <div class="user-section border-t border-slate-100 p-4">
+                <a href="#" data-target="settings" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all font-medium mb-2">
+                    <i class="fa-solid fa-gear w-5"></i> Settings
+                </a>
+                <div class="user-card flex items-center gap-3 p-2 bg-slate-50 rounded-xl">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=100&q=80" alt="Doctor Profile" class="w-10 h-10 rounded-lg object-cover">
+                    <div class="overflow-hidden">
+                        <p class="user-card-name text-sm font-semibold truncate">Dr. Alex Karim</p>
+                        <p class="user-card-title text-xs text-slate-400 truncate">Senior Orthodontist</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+        <div class="flex-1 flex flex-col lg:pl-64 h-screen overflow-hidden">
+            
+            <header class="header-el h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between flex-shrink-0 z-30 transition-colors duration-300">
+                <div class="flex items-center gap-4">
+                    <button id="sidebar-toggle" class="toggle-btn-mobile lg:hidden text-slate-600 p-2 rounded-xl hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <h1 id="page-title" class="page-main-title text-xl font-bold text-slate-800">Dashboard</h1>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle" class="theme-btn p-2.5 rounded-xl bg-slate-50 text-slate-600 hover:text-blue-600 transition-all border border-slate-100 cursor-pointer">
+                        <i id="theme-icon-moon" class="fa-solid fa-moon"></i>
+                        <i id="theme-icon-sun" class="fa-solid fa-sun hidden"></i>
+                    </button>
+                    <div class="divider-line h-6 w-px bg-slate-200"></div>
+                    <span id="current-time-display" class="time-display hidden sm:inline text-sm font-medium text-slate-500"></span>
+                </div>
+            </header>
+
+            <main id="main-content" class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+                </main>
+        </div>
+    </div>
+
+    <div id="modal-container" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+        <div id="modal-card" class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-100 transform scale-95 transition-all duration-300 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="modal-header p-6 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="modal-title" class="modal-main-title text-lg font-bold text-slate-900">Modal Title</h3>
+                <button id="modal-close" class="modal-close-btn text-slate-400 hover:text-slate-600 p-1.5 rounded-xl hover:bg-slate-50 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 overflow-y-auto custom-scrollbar flex-1 bg-white">
+                </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

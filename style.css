@@ -1,0 +1,175 @@
+/* تهيئة السكرول بار */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 8px;
+}
+
+/* حركة تدفق النوافذ بسلاسة */
+.fade-in-up {
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* التنسيق للعنصر النشط في القائمة (Light Mode) */
+.nav-active {
+    background-color: #eff6ff !important;
+    color: #2563eb !important;
+    font-weight: 600;
+    border-left: 4px solid #2563eb;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
+
+/* تحسينات المدخلات التركيزية (Focus) */
+input:focus, select:focus, textarea:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+}
+
+/* ==========================================================================
+   DARK MODE STYLES (عند إعطاء الكلاس dark-mode لعنصر الـ body)
+   ========================================================================== */
+
+body.dark-mode {
+    background-color: #000000 !important; /* أسود حقيقي */
+    color: #f4f4f5 !important;
+}
+
+/* السكرول بار في الوضع المظلم */
+body.dark-mode .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #27272a;
+}
+
+/* القائمة الجانبية والهيدر */
+body.dark-mode .sidebar-el,
+body.dark-mode .header-el {
+    background-color: #0a0a0a !important; /* أسود رمادي خفيف للأبعاد */
+    border-color: #27272a !important;
+}
+
+/* الفواصل والحدود */
+body.dark-mode .brand-border,
+body.dark-mode .user-section,
+body.dark-mode .divider-line,
+body.dark-mode .modal-header,
+body.dark-mode border-slate-100,
+body.dark-mode border-slate-200,
+body.dark-mode .card-el,
+body.dark-mode table,
+body.dark-mode tr,
+body.dark-mode th,
+body.dark-mode td {
+    border-color: #27272a !important;
+}
+
+/* النصوص الثابتة والعناوين */
+body.dark-mode .brand-text {
+    background: linear-gradient(to right, #60a5fa, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+body.dark-mode .page-main-title,
+body.dark-mode .modal-main-title,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode .user-card-name {
+    color: #ffffff !important;
+}
+
+body.dark-mode .time-display,
+body.dark-mode .user-card-title,
+body.dark-mode p.text-slate-400,
+body.dark-mode p.text-slate-500 {
+    color: #a1a1aa !important;
+}
+
+/* عناصر التنقل والقوائم */
+body.dark-mode .nav-item {
+    color: #a1a1aa !important;
+}
+body.dark-mode .nav-item:hover {
+    background-color: #18181b !important;
+    color: #ffffff !important;
+}
+body.dark-mode .nav-active {
+    background-color: rgba(59, 130, 246, 0.1) !important;
+    color: #60a5fa !important;
+    border-left-color: #3b82f6 !important;
+}
+
+/* بطاقة مستخدم أسفل الـ Sidebar */
+body.dark-mode .user-card {
+    background-color: #18181b !important;
+}
+
+/* أزرار الهيدر والموبايل */
+body.dark-mode .theme-btn,
+body.dark-mode .toggle-btn-mobile {
+    background-color: #18181b !important;
+    border-color: #27272a !important;
+    color: #d4d4d8 !important;
+}
+body.dark-mode .theme-btn:hover {
+    color: #3b82f6 !important;
+}
+
+/* الـ Cards الديناميكية والجداول والـ Modals */
+body.dark-mode .card-el,
+body.dark-mode #modal-card,
+body.dark-mode #modal-body {
+    background-color: #111111 !important;
+    border-color: #27272a !important;
+}
+
+/* المدخلات (Inputs & Forms) */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #27272a !important;
+}
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+}
+body.dark-mode select option {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+}
+
+/* تأثيرات الهوفر والأسطر داخل الجداول */
+body.dark-mode tr:hover {
+    background-color: rgba(24, 24, 27, 0.4) !important;
+}
+body.dark-mode .bg-slate-50,
+body.dark-mode .bg-slate-50\/50,
+body.dark-mode .bg-slate-50\/40 {
+    background-color: #18181b !important;
+}
+body.dark-mode .text-slate-700 {
+    color: #d4d4d8 !important;
+}
+
+/* النوافذ الفرعية الداخلية (مثل تفاصيل التقويم والـ Notes) */
+body.dark-mode .inner-sub-card {
+    background-color: #000000 !important;
+    border-color: #27272a !important;
+}
+
+/* الأزرار العائمة وأيقونات الحذف والتحرير */
+body.dark-mode .btn-icon-hover:hover {
+    background-color: #18181b !important;
+}
